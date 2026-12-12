@@ -141,7 +141,7 @@ Qucs-RFlayout $
 ```
 
 Supported build options (among regular CMake options):
-| option | value | default | comment |
+| Option | Values | Default | Comment |
 |-|-|-|-|
 | `CMAKE_BUILD_TYPE` | `Debug`, `Release`, `Coverage` ... | `Release` | |
 | `CMAKE_CXX_COMPILER` | `g++`, `clang++` ... | | |

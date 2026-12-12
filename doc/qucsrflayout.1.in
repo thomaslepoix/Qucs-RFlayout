@@ -1,4 +1,4 @@
-.TH Qucs-RFlayout "1" "October 2018" "GNU/Linux" "User Commands"
+.TH Qucs-RFlayout "1" "October 2018" "@PROJECT_VERSION@" "User Commands"
 
 .SH NAME
 Qucs-RFlayout \- A tool to produce layout from RF schematics.
