@@ -34,6 +34,25 @@ Mrstub::Mrstub(string _label,
 	{}
 
 //******************************************************************************
+Mrstub::Mrstub(string _label,
+			string _type,
+			bool const _active,
+			bool const _mirrorx,
+			short const _r,
+			string _subst,
+			long double const _ri,
+			long double const _ro,
+			long double const _w,
+			long double const _alpha) :
+	Element(std::move(_label), std::move(_type), _active, _mirrorx, _r, 1, std::move(_subst)),
+	m_w(_w),
+	m_l(sqrt((_ri*_ri)-((m_w/2)*(m_w/2)))),
+	m_ri(_ri),
+	m_ro(_ro),
+	m_alpha(_alpha)
+	{}
+
+//******************************************************************************
 string Mrstub::getDescriptor() const {
 	return m_descriptor;
 	}

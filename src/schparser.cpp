@@ -21,7 +21,8 @@ using namespace std;
 
 //******************************************************************************
 SchParser::SchParser(Data& _data) :
-	data(_data)
+	data(_data),
+	is_qucsstudio(false)
 	{}
 
 //******************************************************************************
@@ -56,7 +57,6 @@ int SchParser::run() {
 		return 1;
 		}
 
-	bool is_qucsstudio=false;
 	ret=check_qucsstudio(f_sch, n_sch, is_qucsstudio);
 	if(ret)
 		return ret;
@@ -647,11 +647,29 @@ void SchParser::parse_schematic_components(ifstream& f_sch, vector<pair<string, 
 						regex_search(line, match, r_quotedfield14);
 						long double ro=process_field(variables, match.str(10), match.str(6), match.str(8), match.str(9), label, true);
 						cout << "\tOuter radius : " << ro << endl;
-					//alpha
-						regex_search(line, match, r_quotedfield16);
-						long double alpha=process_field(variables, match.str(10), match.str(6), match.str(8), match.str(9), label, false);
-						cout << "\tAlpha : " << alpha << endl;
-					data.all_elements.push_back(shared_ptr<Element>(new Mrstub(label, type, active, mirrorx, R, subst, ri, ro, alpha)));
+					// Format changed since Qucs-S 24.2.0
+					// https://github.com/thomaslepoix/Qucs-RFlayout/issues/42
+					//effective dimension
+						regex_search(line, match, r_quotedfield20);
+						string effdimens=match.str(5);
+						bool is_qucs_s_new_format=!effdimens.empty();
+					if(is_qucs_s_new_format && !is_qucsstudio) {
+						//width
+							regex_search(line, match, r_quotedfield16);
+							long double W=process_field(variables, match.str(10), match.str(6), match.str(8), match.str(9), label, true);
+							cout << "\tWidth : " << W << endl;
+						//alpha
+							regex_search(line, match, r_quotedfield18);
+							long double alpha=process_field(variables, match.str(10), match.str(6), match.str(8), match.str(9), label, false);
+							cout << "\tAlpha : " << alpha << endl;
+						data.all_elements.push_back(shared_ptr<Element>(new Mrstub(label, type, active, mirrorx, R, subst, ri, ro, W, alpha)));
+					} else {
+						//alpha
+							regex_search(line, match, r_quotedfield16);
+							long double alpha=process_field(variables, match.str(10), match.str(6), match.str(8), match.str(9), label, false);
+							cout << "\tAlpha : " << alpha << endl;
+						data.all_elements.push_back(shared_ptr<Element>(new Mrstub(label, type, active, mirrorx, R, subst, ri, ro, alpha)));
+					}
 				} else if(type=="MSTEP") {
 					//substrat
 						regex_search(line, match, r_quotedfield10_raw);

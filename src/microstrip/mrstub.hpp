@@ -32,6 +32,16 @@ public :
 			long double const _ri,
 			long double const _ro,
 			long double const _alpha);
+	Mrstub(std::string _label,
+			std::string _type,
+			bool const _active,
+			bool const _mirrorx,
+			short const _r,
+			std::string _subst,
+			long double const _ri,
+			long double const _ro,
+			long double const _w,
+			long double const _alpha);
 	~Mrstub()=default;
 	std::string getDescriptor() const override;
 	long double getW() const override;

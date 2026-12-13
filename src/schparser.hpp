@@ -21,6 +21,7 @@
 class SchParser {
 private:
 	Data& data;
+	bool is_qucsstudio;
 
 	void parse_port_shift_args();
 	void parse_port_size_args();
